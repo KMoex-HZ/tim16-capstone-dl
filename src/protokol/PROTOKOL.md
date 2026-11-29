@@ -26,3 +26,17 @@ baru yang disetujui pembimbing.
 - Disediakan pada `tests/test_protokol.py` (`pytest -v`): menguji `muat(folder_sesi=[...])` pada sesi simulasi sintetik serta memverifikasi dengan `periksa_tidak_bocor()` bahwa tidak ada `ulangan` yang muncul di split latih/validasi dan uji sekaligus.
 
 Disetujui pembimbing pada: *(menunggu tinjauan PR revisi protokol)*
+## Riwayat perubahan protokol (klarifikasi kartu #7)
+
+| Tanggal | Commit / PR | Penulis tercatat | Perubahan |
+|---|---|---|---|
+| 4 Nov 2026 | `1a41907` (PR #5) | AnadiaCarana | `rencana/t16-pengenal-alat-daya.yaml` sesuai keterangan kasus: kipas 0/255, pompa, lampu, buzzer (16 kombinasi × 15) |
+| 17 Nov 2026 | — (rencana yang dijalankan meja) | — | `rencana.yaml` di `sesi-20261117-153501` dan `sesi-20261117-182740`: kipas 0/128/255, pompa, lampu, **tanpa buzzer**, 180 kondisi. Versi ini tidak pernah di-commit ke repo |
+| 18 Nov 2026 | `d23c2c1`, `49e4910` (PR #10) | KMoex-HZ | `MANIFEST.json`, `PROTOKOL.md`, pemotong jendela `data.py`, `CATATAN-SESI.md` |
+| 18 Nov 2026 | `4fb054c` (PR #12) | KMoex-HZ | masukan 1 kanal `bus_mV`, label lampu dibalik sesuai sensor `lux`, 12 kode (kipas 3 kelas + pompa + lampu), kepala multi-keluaran; dibantu Gemini (tercatat di `AI_LOG.md`) |
+| 28 Nov 2026 | `28cb856` (PR #18), `5473e80` | KMoex-HZ | uji simulasi, cek anti-kebocoran ulangan, catatan mutu sesi dan pengecualian kondisi, konfirmasi `data_hash` |
+| 29 Nov 2026 | PR integrasi #7 | Anadia Carana | pembanding non-DL dipisah ke `results/baseline_nondl`; `run_all.py --hanya-tabel` dengan F1 per alat dan periksa artefak |
+
+**Kontribusi perubahan 18 Nov.** Data meja 17 Nov tidak memuat kanal `total` (INA219 0x44 belum terpasang; `daya.csv` hanya `kanal = kipas`) dan tidak memuat label buzzer, sedangkan kipas direkam 3 taraf. Perubahan `4fb054c` menyesuaikan protokol dengan data yang benar-benar terekam: `bus_mV` (tegangan rel bersama) dipakai sebagai proksi beban total karena berubah untuk ketiga alat, sementara `arus_mA` kanal kipas tidak dipakai (hanya memuat informasi kipas). Label lampu dibalik karena perintah relay lampu terbalik terhadap `lux` BH1750 (diuji `test_deteksi_lampu_terbalik_dan_lux_basi`). Rincian bukti: `models/123450019/catatan.md`.
+
+**Persetujuan.** Revisi rencana (kipas 3 taraf, tanpa buzzer) dan adaptasi masukan `bus_mV`

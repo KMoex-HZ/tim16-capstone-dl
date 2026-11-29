@@ -1,0 +1,18 @@
+5473e80 | KMoex-HZ | 2026-11-28 | Lengkapi #5: catatan pemeriksaan mutu sesi, pengecualian kondisi, dan konfirmasi data_hash
+    co-author: 
+28cb856 | KMoex-HZ | 2026-11-28 | Perbaiki #4: tambah uji simulasi, cek anti-kebocoran ulangan, dan lengkapi PROTOKOL.md
+    co-author: 
+c22b3bb | AnadiaCarana | 2026-11-18 | Merge pull request #12 from KMoex-HZ/123450071/init-komponen
+    co-author: 
+4fb054c | KMoex-HZ | 2026-11-18 | Perbarui protokol bus_mV 12 kelas, hasil baseline, dan model Transformer 123450071
+    co-author: 
+34691b5 | Khairunnisa Maharani | 2026-11-18 | Merge pull request #5 from KMoex-HZ/AnadiaCarana-patch-1
+    co-author: 
+49e4910 | KMoex-HZ | 2026-11-18 | Mengerjakan #5: tambah catatan pemeriksaan mutu sesi di data/CATATAN-SESI.md
+    co-author: 
+d23c2c1 | KMoex-HZ | 2026-11-18 | Mengerjakan #4 #5: isi MANIFEST.json, PROTOKOL.md, pemotong jendela data.py, dan hasil baseline
+    co-author: 
+1a41907 | AnadiaCarana | 2026-11-04 | Add YAML configuration for NILM mini experiment
+    co-author: 
+407b811 | Khairunnisa Maharani | 2026-10-27 | Initial commit
+    co-author: 

@@ -3,7 +3,7 @@
     python -m src.pembanding.baseline_nondl --seed 1
 
 Memakai split dan praproses dari src.protokol (kanal tunggal bus_mV), lalu menulis
-results/baseline/metrics.json lewat src.common.evaluate (jalur yang sama dengan model anggota).
+results/baseline_nondl/metrics.json lewat src.common.evaluate (jalur yang sama dengan model anggota).
 """
 from __future__ import annotations
 
@@ -58,10 +58,10 @@ def main() -> None:
     ringkas = data.hitung_f1_alat(yva, pred)
     print(f"F1 per alat (validasi): {ringkas['val_f1_alat']} | Rinci: {ringkas['val_f1_rinci']}")
 
-    out = AKAR / "results" / "baseline"
+    out = AKAR / "results" / "baseline_nondl"
     out.mkdir(parents=True, exist_ok=True)
     np.save(out / "pred_val.npy", pred)
-    subprocess.run([sys.executable, "-m", "src.common.evaluate", "--nim", "baseline", "--model", "baseline",
+    subprocess.run([sys.executable, "-m", "src.common.evaluate", "--nim", "baseline_nondl", "--model", "rf_statfft",
                     "--seed", str(a.seed), "--pred-val", str(out / "pred_val.npy"),
                     "--durasi", f"{durasi:.1f}", "--perangkat", a.perangkat], check=True, cwd=AKAR)
 
