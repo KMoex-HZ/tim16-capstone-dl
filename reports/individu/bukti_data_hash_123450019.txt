@@ -1,0 +1,13 @@
+## Bukti data_hash
+metrics.json : 253cd7a1402639fef1ec82033dfc8a58
+dari MANIFEST: 253cd7a1402639fef1ec82033dfc8a58
+metrics lama : 253cd7a1402639fef1ec82033dfc8a58
+## sha256 berkas vs data/MANIFEST.json
+COCOK data/sesi-20261117-153501/aktuator.csv
+COCOK data/sesi-20261117-153501/daya.csv
+COCOK data/sesi-20261117-153501/label.csv
+COCOK data/sesi-20261117-153501/rencana.yaml
+COCOK data/sesi-20261117-182740/aktuator.csv
+COCOK data/sesi-20261117-182740/daya.csv
+COCOK data/sesi-20261117-182740/label.csv
+COCOK data/sesi-20261117-182740/rencana.yaml

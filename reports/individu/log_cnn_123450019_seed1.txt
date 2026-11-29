@@ -1,0 +1,6 @@
+# Log CNN 123450019 seed 1 - 2026-11-29 09:28
+commit: 70058f6 | data: sesi-20261117-153501 + sesi-20261117-182740
+
+{"val_acc": 0.770213, "val_macro_f1": 0.626979} → results\123450019\metrics.json
+F1 per alat (validasi): 0.8865 | Rinci: {'kipas': 0.9918, 'pompa': 0.8418, 'lampu': 0.826}
+exit code: 0
