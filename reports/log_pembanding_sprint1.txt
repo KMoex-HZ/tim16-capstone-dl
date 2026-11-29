@@ -1,0 +1,3 @@
+{"val_acc": 0.223404, "val_macro_f1": 0.118345} → results\baseline\metrics.json
+{"val_acc": 0.770213, "val_macro_f1": 0.713073} → results\baseline_nondl\metrics.json
+F1 per alat (validasi): 0.8778 | Rinci: {'kipas': 0.9979, 'pompa': 0.8439, 'lampu': 0.7915}

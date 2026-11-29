@@ -1,0 +1,9 @@
+5473e80 | author: KMoex-HZ <khairunnisamaharaniwynterfrost@gmail.com> | committer: KMoex-HZ <khairunnisamaharaniwynterfrost@gmail.com> | 2026-11-28 | Lengkapi #5: catatan pemeriksaan mutu sesi, pengecualian kondisi, dan konfirmasi data_hash
+28cb856 | author: KMoex-HZ <khairunnisamaharaniwynterfrost@gmail.com> | committer: KMoex-HZ <khairunnisamaharaniwynterfrost@gmail.com> | 2026-11-28 | Perbaiki #4: tambah uji simulasi, cek anti-kebocoran ulangan, dan lengkapi PROTOKOL.md
+c22b3bb | author: AnadiaCarana <anadiacarana3@gmail.com> | committer: GitHub <noreply@github.com> | 2026-11-18 | Merge pull request #12 from KMoex-HZ/123450071/init-komponen
+4fb054c | author: KMoex-HZ <khairunnisamaharaniwynterfrost@gmail.com> | committer: KMoex-HZ <khairunnisamaharaniwynterfrost@gmail.com> | 2026-11-18 | Perbarui protokol bus_mV 12 kelas, hasil baseline, dan model Transformer 123450071
+34691b5 | author: Khairunnisa Maharani <khairunnisamaharaniwynterfrost@gmail.com> | committer: GitHub <noreply@github.com> | 2026-11-18 | Merge pull request #5 from KMoex-HZ/AnadiaCarana-patch-1
+49e4910 | author: KMoex-HZ <khairunnisamaharaniwynterfrost@gmail.com> | committer: KMoex-HZ <khairunnisamaharaniwynterfrost@gmail.com> | 2026-11-18 | Mengerjakan #5: tambah catatan pemeriksaan mutu sesi di data/CATATAN-SESI.md
+d23c2c1 | author: KMoex-HZ <khairunnisamaharaniwynterfrost@gmail.com> | committer: KMoex-HZ <khairunnisamaharaniwynterfrost@gmail.com> | 2026-11-18 | Mengerjakan #4 #5: isi MANIFEST.json, PROTOKOL.md, pemotong jendela data.py, dan hasil baseline
+1a41907 | author: AnadiaCarana <anadiacarana3@gmail.com> | committer: GitHub <noreply@github.com> | 2026-11-04 | Add YAML configuration for NILM mini experiment
+407b811 | author: Khairunnisa Maharani <khairunnisamaharaniwynterfrost@gmail.com> | committer: GitHub <noreply@github.com> | 2026-10-27 | Initial commit

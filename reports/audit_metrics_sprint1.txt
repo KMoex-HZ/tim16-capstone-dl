@@ -1,0 +1,6 @@
+results\123450019\metrics.json | cnn | seed 1 | 253cd7a1402639fef1ec82033dfc8a58 | n_val 470
+results\123450035\metrics.json | rnn | seed 1 | 253cd7a1402639fef1ec82033dfc8a58 | n_val 470
+results\123450071\metrics.json | trf | seed 1 | 253cd7a1402639fef1ec82033dfc8a58 | n_val 470
+results\123450079\metrics.json | ae | seed 1 | 253cd7a1402639fef1ec82033dfc8a58 | n_val 470
+results\baseline\metrics.json | baseline | seed 1 | 253cd7a1402639fef1ec82033dfc8a58 | n_val 470
+results\baseline_nondl\metrics.json | rf_statfft | seed 1 | 253cd7a1402639fef1ec82033dfc8a58 | n_val 470
