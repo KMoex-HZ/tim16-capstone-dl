@@ -1,0 +1,6 @@
+## Pemeriksaan artefak lokal (kriteria README: skema metrik/seed/data_hash, isi sama dengan HEAD) - 2026-11-29 10:02
+commit HEAD: 8962f76 (feat/cnn-123450019)
+skema metrik/seed/data_hash : LULUS
+data_hash sesuai MANIFEST   : LULUS (253cd7a1402639fef1ec82033dfc8a58)
+isi sama dengan HEAD        : LULUS
+ter-commit di git           : LULUS
