@@ -24,7 +24,7 @@ Akibatnya masukan "arus total" dan label buzzer tidak tersedia pada data meja. J
 - **Label**: 3 taraf kipas (softmax) + pompa + lampu (sigmoid), dikodekan `kipas*4 + pompa*2 + lampu` (12 kode).
 - **Kualitas data**: kondisi 26–47 pada `sesi-20261117-153501` tidak memiliki sampel daya (Wi-Fi ESP32 putus); kondisi dengan sampel tidak lengkap dicatat di `data/CATATAN-SESI.md`.
 
-Status: adaptasi ini diajukan kepada pembimbing (tanggal: ……). Bila pembimbing meminta spesifikasi asli (arus total + buzzer), diperlukan sesi rekam ulang dengan INA219 total terpasang.
+Status: adaptasi ini diajukan kepada pembimbing (tanggal: 29 Nov 2026). Bila pembimbing meminta spesifikasi asli (arus total + buzzer), diperlukan sesi rekam ulang dengan INA219 total terpasang.
 
 ## Alasan optimizer
 
