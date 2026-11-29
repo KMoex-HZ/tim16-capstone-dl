@@ -39,4 +39,6 @@ Disetujui pembimbing pada: *(menunggu tinjauan PR revisi protokol)*
 
 **Kontribusi perubahan 18 Nov.** Data meja 17 Nov tidak memuat kanal `total` (INA219 0x44 belum terpasang; `daya.csv` hanya `kanal = kipas`) dan tidak memuat label buzzer, sedangkan kipas direkam 3 taraf. Perubahan `4fb054c` menyesuaikan protokol dengan data yang benar-benar terekam: `bus_mV` (tegangan rel bersama) dipakai sebagai proksi beban total karena berubah untuk ketiga alat, sementara `arus_mA` kanal kipas tidak dipakai (hanya memuat informasi kipas). Label lampu dibalik karena perintah relay lampu terbalik terhadap `lux` BH1750 (diuji `test_deteksi_lampu_terbalik_dan_lux_basi`). Rincian bukti: `models/123450019/catatan.md`.
 
+**Identitas penulis.** Seluruh commit protokol 18–28 Nov tercatat dengan nama `KMoex-HZ` / `Khairunnisa Maharani` dan email pribadi, bukan email mahasiswa, sehingga tidak terpetakan ke anggota terdaftar. Commit tersebut bukan dari akun tak dikenal, melainkan akun Khairunnisa Maharani (123450071), pemilik repo; dikonfirmasi 29 Nov 2026 dan dipetakan lewat `.mailmap`.
+
 **Persetujuan.** Revisi rencana (kipas 3 taraf, tanpa buzzer) dan adaptasi masukan `bus_mV`
