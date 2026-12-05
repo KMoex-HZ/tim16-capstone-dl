@@ -42,3 +42,21 @@ Disetujui pembimbing pada: *(menunggu tinjauan PR revisi protokol)*
 **Identitas penulis.** Seluruh commit protokol 18–28 Nov tercatat dengan nama `KMoex-HZ` / `Khairunnisa Maharani` dan email pribadi, bukan email mahasiswa, sehingga tidak terpetakan ke anggota terdaftar. Commit tersebut bukan dari akun tak dikenal, melainkan akun Khairunnisa Maharani (123450071), pemilik repo; dikonfirmasi 29 Nov 2026 dan dipetakan lewat `.mailmap`.
 
 **Persetujuan.** Revisi rencana (kipas 3 taraf, tanpa buzzer) dan adaptasi masukan `bus_mV`
+
+---
+
+## Protokol Sprint 2 (Dibekukan — Status L1)
+
+Berdasarkan tinjauan pembimbing Sprint 1 (*Status tim: L1*), protokol Sprint 1 **dibekukan apa adanya** untuk seluruh eksperimen Sprint 2 (ablation, penyetelan, 3 seed, dan purwarupa B-min) tanpa pengambilan data ulang:
+
+| Butir Sprint 2 | Ketentuan Dibekukan | Perubahan dari Sprint 1 |
+|---|---|---|
+| Dataset | `sesi-20261117-153501` & `sesi-20261117-182740` (`data/MANIFEST.json`) | **Tetap** (tidak ada pengambilan data ulang) |
+| Masukan model (`X`) | Tegangan rel `bus_mV` `[1, 400]` @ 200 Hz, jendela 2 s langkah 1 s, 1 s awal dibuang (`arus_mA` kipas **dilarang** dipakai sebagai `X`) | **Tetap** |
+| Target & koreksi label | 12 kode (`kipas 0/128/255`, `pompa`, `lampu` fisik); `koreksi_label_lampu` berbasis `lux` **wajib dipertahankan** | **Tetap** |
+| Normalisasi | Z-score per kanal dihitung hanya dari `X_train` | **Tetap** |
+| Pemisahan (`ulangan`) | Latih `[1, 4, 5, 6, 7, 8, 13, 15]` (1.755 jendela) · Validasi `[11, 14]` (470 jendela) · **Uji `[2, 3, 9, 10, 12]` (1.130 jendela, tetap tertutup sampai `--final`)** | **Tetap** (`periksa_tidak_bocor()` aktif) |
+| `data_hash` resmi | `253cd7a1402639fef1ec82033dfc8a58` (seragam untuk seluruh anggota & pembanding) | **Tetap** |
+| Cuplikan inferensi | 4 cuplikan dari split **validasi** (`reports/cuplikan_validasi.npz` & `.md`): kipas saja, pompa saja, lampu saja, kombinasi | **Baru** (untuk uji purwarupa `#26` tanpa menyentuh data uji) |
+
+- **Aturan ablation Sprint 2:** Jika ada jalur yang menguji perubahan fitur/panjang jendela dari `bus_mV`, perubahannya wajib dicatat pada protokol/catatan jalur terkait dan tetap memakai pembagian `ulangan` yang sama tanpa menyentuh data uji (`--final` tetap `n_test = 0`).
