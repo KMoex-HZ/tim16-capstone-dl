@@ -1,0 +1,12 @@
+{
+  "kepala": "k1",
+  "masukan": "sinyal",
+  "seed": 1,
+  "durasi_detik": 376.0,
+  "val_f1_alat": 0.8776,
+  "val_f1_rinci": {
+    "kipas": 0.9408,
+    "pompa": 0.869,
+    "lampu": 0.823
+  }
+}
