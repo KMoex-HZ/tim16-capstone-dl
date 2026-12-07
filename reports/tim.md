@@ -28,3 +28,6 @@ berlakunya.
 |---|---|---|---|---|
 
 Komponen yang tidak tersedia (bila ada): siapa, mengapa, dan dampaknya pada komparasi.
+
+### Purwarupa inferensi (kartu #26)
+Jalur CNN 1-D dipilih untuk inferensi: ONNX 421,1 KB, latensi 0,397 ms per jendela (median, CPU laptop), F1 per alat setara Transformer R1 (335,2 KB, 1,098 ms termasuk FFT). Alasan: akurasi setara, latensi lebih rendah, pipeline lebih sederhana. Detail dan 5 contoh inferensi validasi ada di README.
