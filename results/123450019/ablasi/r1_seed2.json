@@ -1,0 +1,28 @@
+{
+ "varian": "r1",
+ "seed": 2,
+ "durasi_detik": 60.9,
+ "n_val": 470,
+ "ckpt_terbaik_val": {
+  "acc": 0.7510638297872341,
+  "macro_f1": 0.6973736538363517,
+  "f1_kipas_macro": 0.9938438785413876,
+  "f1_pompa_nyala": 0.8253012048192772,
+  "f1_pompa_mati": 0.5797101449275363,
+  "f1_lampu_nyala": 0.8411867364746946,
+  "f1_lampu_mati": 0.7520435967302452,
+  "satu_nyala_tertukar": 89,
+  "satu_nyala_total": 280
+ },
+ "epoch_terakhir": {
+  "acc": 0.7531914893617021,
+  "macro_f1": 0.7076854246833963,
+  "f1_kipas_macro": 0.9979479595137958,
+  "f1_pompa_nyala": 0.8277945619335347,
+  "f1_pompa_mati": 0.5899280575539568,
+  "f1_lampu_nyala": 0.7971014492753623,
+  "f1_lampu_mati": 0.711340206185567,
+  "satu_nyala_tertukar": 110,
+  "satu_nyala_total": 280
+ }
+}
