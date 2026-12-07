@@ -1,0 +1,14 @@
+{
+  "model": "cnn_l1",
+  "seed": 1,
+  "ukuran_kb": 421.1,
+  "latensi_median_ms": 0.397,
+  "latensi_p95_ms": 0.484,
+  "selisih_maks_torch_onnx": 8.821487426757812e-06,
+  "val_f1_alat": 0.8688,
+  "val_f1_rinci": {
+    "kipas": 0.9876,
+    "pompa": 0.8225,
+    "lampu": 0.7964
+  }
+}

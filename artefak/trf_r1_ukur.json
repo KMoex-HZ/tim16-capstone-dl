@@ -1,0 +1,17 @@
+{
+  "model": "trf_r1",
+  "seed": 1,
+  "param": 71877,
+  "ukuran_kb": 335.2,
+  "latensi_total_median_ms": 1.098,
+  "latensi_onnx_saja_median_ms": 0.728,
+  "latensi_total_p95_ms": 1.354,
+  "selisih_maks_torch_onnx": 1.1444091796875e-05,
+  "selisih_fitur_vs_teman": 0.0,
+  "val_f1_alat": 0.8634,
+  "val_f1_rinci": {
+    "kipas": 0.9538,
+    "pompa": 0.8213,
+    "lampu": 0.8152
+  }
+}
