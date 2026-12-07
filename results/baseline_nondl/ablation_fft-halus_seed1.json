@@ -1,0 +1,13 @@
+{
+  "varian": "fft-halus",
+  "seed": 1,
+  "durasi_detik": 0.6,
+  "val_acc": 0.723404,
+  "val_macro_f1": 0.680485,
+  "val_f1_alat": 0.8537,
+  "val_f1_rinci": {
+    "kipas": 0.9979,
+    "pompa": 0.8065,
+    "lampu": 0.7566
+  }
+}

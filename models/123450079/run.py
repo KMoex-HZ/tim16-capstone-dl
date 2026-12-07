@@ -1,10 +1,7 @@
-"""Jalur Autoencoder (ae) - 123450079 (Hafsa Fazila Arradhi).
+"""Jalur AE (123450079).
 
-Tahap 1: autoencoder konvolusi 1D dilatih tanpa label (rekonstruksi bus_mV).
-Tahap 2: encoder dilatih lanjut (fine-tuning) bersama kepala linear untuk klasifikasi 12 kelas,
-loss = klasifikasi + rekonstruksi; epoch terbaik dipilih dari val_f1_alat.
-
-    python models/123450079/run.py --seed 1 [--final]
+    python models/123450079/run.py --seed 1
+    python models/123450079/run.py --seed 1 --varian beku
     python models/123450079/run.py --seed 1 --simulasi
 """
 from __future__ import annotations
@@ -12,6 +9,7 @@ from __future__ import annotations
 import argparse
 import copy
 import csv
+import json
 import subprocess
 import sys
 import tempfile
@@ -26,12 +24,11 @@ sys.path.insert(0, str(AKAR))
 from src.common import evaluate  # noqa: E402
 from src.protokol import data  # noqa: E402
 
-NIM = Path(__file__).resolve().parent.name     # 123450079
+NIM = Path(__file__).resolve().parent.name
 JALUR = "ae"
 
 
 def _buat_folder_simulasi(folder: Path, n_ulangan: int = 15) -> Path:
-    """Sesi simulasi sementara: 15 ulangan x 12 kombinasi @ 200 Hz, bus_mV turun sesuai beban."""
     folder.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(16)
     t_sekarang, durasi, jeda = 1000.0, 6.0, 1.0
@@ -68,7 +65,7 @@ def _buat_folder_simulasi(folder: Path, n_ulangan: int = 15) -> Path:
     return folder
 
 
-def latih_dan_prediksi(seed: int, final: bool, folder_sesi=None):
+def latih_dan_prediksi(seed: int, final: bool, folder_sesi=None, varian: str = "akhir"):
     import torch
     import torch.nn as nn
     import torch.nn.functional as F
@@ -76,6 +73,10 @@ def latih_dan_prediksi(seed: int, final: bool, folder_sesi=None):
     torch.manual_seed(seed)
     np.random.seed(seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    if varian == "tanpa-koreksi-lampu":
+        data.deteksi_lampu_terbalik = lambda b: False
+        folder_sesi = [data.manifest.AKAR / "data" / n for n in data.SESI_AKTIF]
 
     Xtr, ytr, Xva, yva, Xte, _ = data.muat(folder_sesi=folder_sesi)
     print(f"[AE] X_train={Xtr.shape} X_val={Xva.shape} (bus_mV, jendela 2 s) | kelas={len(set(ytr.tolist()))}")
@@ -110,7 +111,7 @@ def latih_dan_prediksi(seed: int, final: bool, folder_sesi=None):
         lampu = (logits[:, 4] > 0).long()
         return (kipas * 4 + pompa * 2 + lampu).cpu().numpy().astype(np.int64)
 
-    # ---- tahap 1: pelatihan autoencoder (tanpa label) ----
+    # tahap 1
     ae = AE().to(device)
     opt = torch.optim.Adam(ae.parameters(), lr=1e-3)
     epoch_ae, batch = 40, 64
@@ -131,23 +132,32 @@ def latih_dan_prediksi(seed: int, final: bool, folder_sesi=None):
     ae.eval()
     print(f"MSE rekonstruksi validasi terbaik: {mse_terbaik:.4f}")
 
-    # ---- tahap 2: encoder ikut dilatih bersama kepala linear (loss klasifikasi + rekonstruksi) ----
-    kepala = nn.Linear(32, 5).to(device)              # 3 taraf kipas + pompa + lampu
-    opt2 = torch.optim.Adam(list(ae.parameters()) + list(kepala.parameters()), lr=1e-3, weight_decay=1e-4)
+    # tahap 2
+    beku = varian == "beku"
+    bobot_rek = 0.0 if varian == "tanpa-rekonstruksi" else 1.0
+    kepala = nn.Linear(32, 5).to(device)
+    params = list(kepala.parameters()) if beku else list(ae.parameters()) + list(kepala.parameters())
+    opt2 = torch.optim.Adam(params, lr=1e-3, weight_decay=1e-4)
     y_kipas = torch.div(ytr_t, 4, rounding_mode="floor")
     y_biner = torch.stack([((ytr_t >> 1) & 1).float(), (ytr_t & 1).float()], dim=1)
     skor_terbaik = -1.0
     bobot_terbaik = (copy.deepcopy(ae.state_dict()), copy.deepcopy(kepala.state_dict()))
     for _ in range(60):
-        ae.train()
+        ae.eval() if beku else ae.train()
         kepala.train()
         for i in torch.randperm(len(Xtr_t), device=device).split(batch):
             opt2.zero_grad()
-            rec, z = ae(Xtr_t[i])
-            out = kepala(z)
-            loss = (F.cross_entropy(out[:, :3], y_kipas[i])
-                    + F.binary_cross_entropy_with_logits(out[:, 3:], y_biner[i])
-                    + F.mse_loss(rec, Xtr_t[i]))
+            if beku:
+                with torch.no_grad():
+                    z = ae.enc(Xtr_t[i])
+                loss = (F.cross_entropy(kepala(z)[:, :3], y_kipas[i])
+                        + F.binary_cross_entropy_with_logits(kepala(z)[:, 3:], y_biner[i]))
+            else:
+                rec, z = ae(Xtr_t[i])
+                out = kepala(z)
+                loss = (F.cross_entropy(out[:, :3], y_kipas[i])
+                        + F.binary_cross_entropy_with_logits(out[:, 3:], y_biner[i])
+                        + bobot_rek * F.mse_loss(rec, Xtr_t[i]))
             loss.backward()
             opt2.step()
         ae.eval()
@@ -176,6 +186,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--final", action="store_true", help="sprint terakhir: evaluasi data uji sekali")
+    ap.add_argument("--varian", default="akhir", choices=["akhir", "beku", "tanpa-rekonstruksi", "tanpa-koreksi-lampu"])
     ap.add_argument("--simulasi", action="store_true", help="uji kerangka pada sesi simulasi sementara (tidak menulis results/)")
     ap.add_argument("--perangkat", default="cpu laptop")
     a = ap.parse_args()
@@ -189,10 +200,19 @@ def main() -> None:
                   f"pred_val={pred_val.shape} | val_acc={m['acc']:.4f} | val_macro_f1={m['macro_f1']:.4f}")
         return
     t0 = time.time()
-    pred_val, pred_test, _ = latih_dan_prediksi(a.seed, a.final)
+    pred_val, pred_test, yva = latih_dan_prediksi(a.seed, a.final, varian=a.varian)
     durasi = time.time() - t0
     out = AKAR / "results" / NIM
     out.mkdir(parents=True, exist_ok=True)
+    ringkas = data.hitung_f1_alat(yva, np.asarray(pred_val))
+    if a.varian != "akhir":
+        m = evaluate.metrik_klasifikasi(yva, np.asarray(pred_val))
+        berkas = out / f"ablation_{a.varian}_seed{a.seed}.json"
+        berkas.write_text(json.dumps({"varian": a.varian, "seed": a.seed, "durasi_detik": round(durasi, 1),
+                                      "val_acc": round(m["acc"], 6), "val_macro_f1": round(m["macro_f1"], 6),
+                                      **ringkas}, indent=2), encoding="utf-8")
+        print("ablation ->", berkas.relative_to(AKAR))
+        return
     np.save(out / "pred_val.npy", np.asarray(pred_val))
     perintah = [sys.executable, "-m", "src.common.evaluate", "--nim", NIM, "--model", JALUR, "--seed", str(a.seed),
                 "--pred-val", str(out / "pred_val.npy"), "--durasi", f"{durasi:.1f}", "--perangkat", a.perangkat]
@@ -200,6 +220,8 @@ def main() -> None:
         np.save(out / "pred_test.npy", np.asarray(pred_test))
         perintah += ["--pred-test", str(out / "pred_test.npy")]
     subprocess.run(perintah, check=True, cwd=AKAR)
+    (out / f"metrics_seed{a.seed}.json").write_text((out / "metrics.json").read_text(encoding="utf-8"), encoding="utf-8")
+    (out / f"f1_alat_seed{a.seed}.json").write_text(json.dumps(ringkas, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

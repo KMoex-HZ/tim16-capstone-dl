@@ -1,0 +1,13 @@
+{
+  "varian": "fft-mutlak",
+  "seed": 1,
+  "durasi_detik": 0.5,
+  "val_acc": 0.76383,
+  "val_macro_f1": 0.698991,
+  "val_f1_alat": 0.8707,
+  "val_f1_rinci": {
+    "kipas": 0.9897,
+    "pompa": 0.8412,
+    "lampu": 0.7811
+  }
+}
