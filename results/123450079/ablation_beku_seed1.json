@@ -1,0 +1,13 @@
+{
+  "varian": "beku",
+  "seed": 1,
+  "durasi_detik": 42.1,
+  "val_acc": 0.212766,
+  "val_macro_f1": 0.090044,
+  "val_f1_alat": 0.7535,
+  "val_f1_rinci": {
+    "kipas": 0.7861,
+    "pompa": 0.7671,
+    "lampu": 0.7073
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "varian": "tanpa-rekonstruksi",
+  "seed": 1,
+  "durasi_detik": 105.9,
+  "val_acc": 0.729787,
+  "val_macro_f1": 0.520575,
+  "val_f1_alat": 0.8867,
+  "val_f1_rinci": {
+    "kipas": 0.9428,
+    "pompa": 0.8558,
+    "lampu": 0.8616
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "varian": "tanpa-koreksi-lampu",
+  "seed": 1,
+  "durasi_detik": 79.7,
+  "val_acc": 0.825532,
+  "val_macro_f1": 0.651893,
+  "val_f1_alat": 0.8839,
+  "val_f1_rinci": {
+    "kipas": 0.9836,
+    "pompa": 0.8774,
+    "lampu": 0.7908
+  }
+}

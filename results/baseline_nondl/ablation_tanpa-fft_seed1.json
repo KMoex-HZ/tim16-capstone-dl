@@ -1,0 +1,13 @@
+{
+  "varian": "tanpa-fft",
+  "seed": 1,
+  "durasi_detik": 0.6,
+  "val_acc": 0.865957,
+  "val_macro_f1": 0.80258,
+  "val_f1_alat": 0.9296,
+  "val_f1_rinci": {
+    "kipas": 0.9959,
+    "pompa": 0.9077,
+    "lampu": 0.8852
+  }
+}

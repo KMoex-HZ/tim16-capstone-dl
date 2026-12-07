@@ -1,0 +1,13 @@
+{
+  "varian": "bobot-kelas",
+  "seed": 1,
+  "durasi_detik": 0.7,
+  "val_acc": 0.746809,
+  "val_macro_f1": 0.697937,
+  "val_f1_alat": 0.8653,
+  "val_f1_rinci": {
+    "kipas": 0.9959,
+    "pompa": 0.8242,
+    "lampu": 0.7759
+  }
+}

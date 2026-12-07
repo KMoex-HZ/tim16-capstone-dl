@@ -1,0 +1,13 @@
+{
+  "varian": "sprint1",
+  "seed": 1,
+  "durasi_detik": 0.6,
+  "val_acc": 0.770213,
+  "val_macro_f1": 0.713073,
+  "val_f1_alat": 0.8778,
+  "val_f1_rinci": {
+    "kipas": 0.9979,
+    "pompa": 0.8439,
+    "lampu": 0.7915
+  }
+}
