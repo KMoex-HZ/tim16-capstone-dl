@@ -107,12 +107,57 @@ def main() -> None:
             f"{mt.get('val_acc', float('nan')):.4f}", f"{mt.get('val_macro_f1', float('nan')):.4f}",
             str(m.get("n_val", "")), f"`{str(m.get('data_hash', ''))[:8]}…`", status]) + " |")
 
+    # --- Rerata ± sb (ddof=1) dari metrics_seed*.json ---
+    def rsb(nilai):
+        nilai = [v for v in nilai if v is not None]
+        if not nilai:
+            return "—"
+        if len(nilai) == 1:
+            return f"{nilai[0]:.4f} (1 seed)"
+        return f"{np.mean(nilai):.4f} ± {np.std(nilai, ddof=1):.4f}"
+
+    kepala2 = ["Jalur", "Model", "n seed", "val_acc", "val_macro_f1", "F1 per alat", "Catatan"]
+    baris2 = ["| " + " | ".join(kepala2) + " |", "|" + "---|" * len(kepala2)]
+    for nim, label in daftar:
+        folder = AKAR / "results" / nim
+        berkas_seed = [f for f in sorted(folder.glob("metrics_seed*.json"))
+                       if f.stem.removeprefix("metrics_seed").isdigit()
+                       and int(f.stem.removeprefix("metrics_seed")) in a.seeds]
+        ket = []
+        if not berkas_seed:
+            if not (folder / "metrics.json").exists():
+                continue
+            berkas_seed = [folder / "metrics.json"]
+            ket.append("metrics_seed*.json belum ada; hanya metrics.json")
+        acc, mf1, f1a, model = [], [], [], label
+        for f in berkas_seed:
+            ms = json.loads(f.read_text("utf-8"))
+            mt = ms.get("metrik", {})
+            acc.append(mt.get("val_acc"))
+            mf1.append(mt.get("val_macro_f1"))
+            model = model or str(ms.get("model", ""))
+            if ms.get("data_hash") != dh:
+                ket.append(f"data_hash beda di {f.name}")
+            fa = folder / f"f1_alat_seed{ms.get('seed')}.json"
+            if fa.exists():
+                j = json.loads(fa.read_text("utf-8"))
+                f1a.append(j.get("val_f1_alat", j.get("metrik", {}).get("val_f1_alat")))
+        baris2.append("| " + " | ".join([
+            nim, model, str(len(berkas_seed)), rsb(acc), rsb(mf1), rsb(f1a),
+            "; ".join(ket) or "—"]) + " |")
+    catatan2 = ("\n\nDisusun dari results/<jalur>/metrics_seed{1,2,3}.json, simpangan baku ddof=1. "
+                "F1 per alat hanya untuk jalur yang menyimpan f1_alat_seed*.json. "
+                "Baseline MLP dosen dijalankan satu seed oleh run_all.py.\n")
+
     catatan = (f"\n\ndata_hash MANIFEST: `{dh}` · n_val label validasi: {len(yva)} · "
                "F1 per alat dihitung ulang dari pred_val.npy · Periksa artefak: skema, data_hash, isi sama dengan HEAD.\n")
     (AKAR / "reports").mkdir(exist_ok=True)
     out = AKAR / "reports" / "hasil_komparasi.md"
-    out.write_text("# Hasil komparasi (dibangkitkan run_all.py)\n\n" + "\n".join(baris) + catatan, encoding="utf-8")
+    out.write_text("# Hasil komparasi (dibangkitkan run_all.py)\n\n" + "\n".join(baris) + catatan
+                   + "\n## Rerata ± sb tiga seed (ddof=1)\n\n" + "\n".join(baris2) + catatan2,
+                   encoding="utf-8")
     print("\n".join(baris))
+    print("\n".join(baris2))
     print("tabel komparasi ->", out.relative_to(AKAR))
 
 
