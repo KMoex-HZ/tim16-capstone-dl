@@ -217,6 +217,10 @@ def main() -> None:
     subprocess.run(perintah, check=True, cwd=AKAR)
     shutil.copyfile(out / "metrics.json", out / f"metrics_seed{a.seed}.json")   # simpan per seed
 
+    _, _, _, y_val_f1, _, _ = data.muat()
+    f1_alat = data.hitung_f1_alat(np.asarray(y_val_f1), np.asarray(pred_val))
+    (out / f"f1_alat_seed{a.seed}.json").write_text(json.dumps(f1_alat, indent=2) + "\n", encoding="utf-8")
+
 
 if __name__ == "__main__":
     main()

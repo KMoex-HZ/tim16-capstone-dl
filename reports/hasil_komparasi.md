@@ -17,7 +17,7 @@ data_hash MANIFEST: `253cd7a1402639fef1ec82033dfc8a58` · n_val label validasi: 
 |---|---|---|---|---|---|---|
 | baseline | MLP dosen (starter) | 1 | 0.1745 (1 seed) | 0.0838 (1 seed) | — | metrics_seed*.json belum ada; hanya metrics.json |
 | baseline_nondl | RF statistik + FFT (non-DL) | 3 | 0.8645 ± 0.0044 | 0.8009 ± 0.0023 | 0.9288 ± 0.0023 | — |
-| 123450019 | cnn | 3 | 0.7809 ± 0.0166 | 0.6406 ± 0.0203 | — | — |
+| 123450019 | cnn | 3 | 0.7809 ± 0.0166 | 0.6406 ± 0.0203 | 0.8889 ± 0.0043 | — |
 | 123450035 | rnn | 3 | 0.7376 ± 0.0439 | 0.5973 ± 0.0805 | 0.8602 ± 0.0240 | — |
 | 123450071 | trf | 1 | 0.7277 (1 seed) | 0.6660 (1 seed) | — | metrics_seed*.json belum ada; hanya metrics.json |
 | 123450079 | ae | 3 | 0.8163 ± 0.0089 | 0.6074 ± 0.0610 | 0.9062 ± 0.0091 | — |
