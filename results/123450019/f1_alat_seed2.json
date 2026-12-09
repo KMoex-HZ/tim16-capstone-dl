@@ -1,0 +1,8 @@
+{
+  "val_f1_alat": 0.8939,
+  "val_f1_rinci": {
+    "kipas": 0.9856,
+    "pompa": 0.8721,
+    "lampu": 0.824
+  }
+}
