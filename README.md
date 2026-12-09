@@ -44,7 +44,7 @@ Semua model diuji dengan data, pembagian, dan metrik yang sama. Metrik utamanya 
 | CNN 1D | 123450019 | 0,8889 ± 0,0043 | 0,9877 | 0,8553 | 0,8237 | 0,7809 | 53,8 s |
 | Transformer | 123450071 | 0,8694 ± 0,0042 | 0,9763 | 0,8200 | 0,8117 | 0,7177 | 19,7 s |
 | RNN / GRU | 123450035 | 0,8602 ± 0,0240 | 0,9409 | 0,8382 | 0,8016 | 0,7376 | 297,5 s |
-| MLP baseline (1 seed) | — | 0,7411 | 0,7007 | 0,7827 | 0,7400 | 0,1745 | 0,1 s |
+| MLP baseline (1 seed) | — | 0,7508 | 0,7414 | 0,7710 | 0,7400 | 0,2234 | 0,1 s |
 
 Yang kami temukan:
 - **Kipas** paling mudah dikenali, karena tiap taraf kipas membuat tegangan turun cukup jauh.
@@ -104,7 +104,7 @@ python models/123450071/run.py --seed 1 --simulasi
 
 ### 5. Menjalankan Seluruh Eksperimen dan Komparasi
 
-Perintah ini menjalankan semua model dengan 3 seed, lalu membuat tabel komparasi. Perkiraan waktunya sekitar 25 menit di CPU laptop.
+Perintah ini menjalankan semua model dengan 3 seed, lalu membuat tabel komparasi. Perkiraan waktunya sekitar 20–25 menit di CPU laptop.
 
 ```bash
 python run_all.py --seeds 1 2 3
@@ -118,7 +118,7 @@ python run_all.py --seeds 1 2 3 --hanya-tabel
 
 Hasil tabel perbandingan tersimpan di `reports/hasil_komparasi.md`, sedangkan metrik setiap model tersimpan di `results/<nim>/metrics.json`.
 
-Uji dari klon bersih terakhir: _(isi: tanggal, laptop/OS, versi Python, lama `run_all.py`, `data_hash`)_
+Uji dari klon bersih terakhir: 9 Des 2026, laptop Windows (Git Bash/MSYS2), Python 3.10.11. `pytest` 7 lulus dan `run_all.py --seeds 1 2 3` selesai dalam 20 menit 57 detik, tanpa langkah manual selain menyalin data. Semua `data_hash` = `253cd7a1…`. CNN menghasilkan angka yang sama persis, sedangkan RNN, Transformer, dan Autoencoder sedikit berbeda (F1 per alat 0,8461, 0,8790, dan 0,9024), tetapi urutan model tidak berubah.
 
 ## Purwarupa Inferensi (Sprint 2)
 

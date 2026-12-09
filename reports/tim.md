@@ -15,7 +15,7 @@ Seluruh model dievaluasi secara adil pada protokol yang dibekukan (`src/protokol
 ### Tabel komparasi 3 seed pada data validasi (`n_val = 470`, `n_test = 0`)
 | Jalur | NIM / Kode | `val_f1_alat` (rerata ± sb) | `F1 kipas` | `F1 pompa` | `F1 lampu` | `val_acc` | `val_macro_f1` | Durasi/run |
 |---|---|---|---|---|---|---|---|---|
-| Baseline MLP (starter) | `baseline` (seed 1) | `0,7411` | `0,7007` | `0,7827` | `0,7400` | `0,1745` | `0,0838` | `0,1 s` |
+| Baseline MLP (starter) | `baseline` (seed 1) | `0,7508` | `0,7414` | `0,7710` | `0,7400` | `0,2234` | `0,1183` | `0,1 s` |
 | Non-DL RF (statistik saja) | `baseline_nondl` | **`0,9288 ± 0,0023`** | `0,9945 ± 0,0012` | `0,9068 ± 0,0034` | `0,8852 ± 0,0033` | **`0,8645 ± 0,0044`** | **`0,8009 ± 0,0023`** | **`0,6 s`** |
 | Autoencoder (Conv1D + FT) | `123450079` | `0,9062 ± 0,0091` | `0,9667 ± 0,0188` | `0,8742 ± 0,0070` | `0,8776 ± 0,0135` | `0,8163 ± 0,0089` | `0,6074 ± 0,0610` | `91,9 ± 2,5 s` |
 | CNN 1D (`L1 + R0`, 106.341 param) | `123450019` | `0,8889 ± 0,0043` | `0,9876 ± 0,0036` | `0,8553 ± 0,0154` | `0,8237 ± 0,0025` | `0,7809 ± 0,0166` | `0,6406 ± 0,0203` | `53,8 ± 9,2 s` |
