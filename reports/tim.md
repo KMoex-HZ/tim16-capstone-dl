@@ -1,7 +1,7 @@
 # Laporan tim — 16 · Rogue Volt
 
 ## Ringkasan
-Kami membandingkan lima keluarga model—pembanding non-DL (**Random Forest**) dan empat jalur Deep Learning (**CNN 1D**, **RNN/GRU**, **Transformer**, **Autoencoder**) serta MLP baseline starter—untuk mengenali taraf kecepatan kipas (`0`/`128`/`255`) serta status fisik pompa dan lampu (12 kode) dari sinyal tunggal tegangan rel 5 V (`bus_mV`, 200 Hz, jendela 2 detik) pada Meja 5 Volt Ruang Cerdas. **Temuan utama Sprint 2 (3 seed, `n_test = 0`):** pembanding non-DL berbasis fitur statistik mencapai rata-rata F1 per alat tertinggi (`0,9288 ± 0,0023`, latih `0,6 s`), disusul Autoencoder (`0,9062 ± 0,0091`), CNN 1D (`val_acc 0,7809 ± 0,0166`, F1 per alat `0,8889`), Transformer `R1` dengan fitur riak+FFT (`0,8694 ± 0,0042`), dan RNN/GRU (`0,8602 ± 0,0240`); untuk purwarupa **B-min** dipilih **CNN 1D (`cnn_l1.onnx`)** karena latensi inferensi paling rendah (`0,397 ms`) tanpa memerlukan praproses FFT tambahan.
+Kami membandingkan lima keluarga model—pembanding non-DL (**Random Forest**) dan empat jalur Deep Learning (**CNN 1D**, **RNN/GRU**, **Transformer**, **Autoencoder**) serta MLP baseline starter—untuk mengenali taraf kecepatan kipas (`0`/`128`/`255`) serta status fisik pompa dan lampu (12 kode) dari sinyal tunggal tegangan rel 5 V (`bus_mV`, 200 Hz, jendela 2 detik) pada Meja 5 Volt Ruang Cerdas. **Temuan utama Sprint 2 (3 seed, `n_test = 0`):** pembanding non-DL berbasis fitur statistik mencapai rata-rata F1 per alat tertinggi (`0,9288 ± 0,0023`, latih `0,6 s`), disusul Autoencoder (`0,9062 ± 0,0091`), CNN 1D (`val_acc 0,7809 ± 0,0166`, F1 per alat `0,8889 ± 0,0043`), Transformer `R1` dengan fitur riak+FFT (`0,8694 ± 0,0042`), dan RNN/GRU (`0,8602 ± 0,0240`); untuk purwarupa **B-min** dipilih **CNN 1D (`cnn_l1.onnx`)** karena latensi inferensi paling rendah (`0,397 ms`) tanpa memerlukan praproses FFT tambahan.
 
 ## Protokol
 Seluruh model dievaluasi secara adil pada protokol yang dibekukan (`src/protokol/PROTOKOL.md`, `data_hash`: `253cd7a1402639fef1ec82033dfc8a58`):
@@ -15,12 +15,12 @@ Seluruh model dievaluasi secara adil pada protokol yang dibekukan (`src/protokol
 ### Tabel komparasi 3 seed pada data validasi (`n_val = 470`, `n_test = 0`)
 | Jalur | NIM / Kode | `val_f1_alat` (rerata ± sb) | `F1 kipas` | `F1 pompa` | `F1 lampu` | `val_acc` | `val_macro_f1` | Durasi/run |
 |---|---|---|---|---|---|---|---|---|
-| Baseline MLP (starter) | `baseline` (seed 1) | `0,7508` | `0,7414` | `0,7710` | `0,7400` | `0,2234` | `0,1183` | `1,8 s` |
+| Baseline MLP (starter) | `baseline` (seed 1) | `0,7411` | `0,7007` | `0,7827` | `0,7400` | `0,1745` | `0,0838` | `0,1 s` |
 | Non-DL RF (statistik saja) | `baseline_nondl` | **`0,9288 ± 0,0023`** | `0,9945 ± 0,0012` | `0,9068 ± 0,0034` | `0,8852 ± 0,0033` | **`0,8645 ± 0,0044`** | **`0,8009 ± 0,0023`** | **`0,6 s`** |
 | Autoencoder (Conv1D + FT) | `123450079` | `0,9062 ± 0,0091` | `0,9667 ± 0,0188` | `0,8742 ± 0,0070` | `0,8776 ± 0,0135` | `0,8163 ± 0,0089` | `0,6074 ± 0,0610` | `91,9 ± 2,5 s` |
-| CNN 1D (`L1 + R0`, 106.341 param) | `123450019` | `0,8889` *(seed 3: 0,8863)* | `0,9876 ± 0,0036` | `0,8553 ± 0,0154` | `0,8237 ± 0,0025` | `0,7809 ± 0,0166` | `0,6406 ± 0,0203` | `53,8 ± 9,2 s` |
+| CNN 1D (`L1 + R0`, 106.341 param) | `123450019` | `0,8889 ± 0,0043` | `0,9876 ± 0,0036` | `0,8553 ± 0,0154` | `0,8237 ± 0,0025` | `0,7809 ± 0,0166` | `0,6406 ± 0,0203` | `53,8 ± 9,2 s` |
 | Transformer (`R1`, 71.877 param) | `123450071` | `0,8694 ± 0,0042` | `0,9763 ± 0,0034` | `0,8200 ± 0,0029` | `0,8117 ± 0,0106` | `0,7177 ± 0,0121` | `0,6176 ± 0,0770` | `17,9 ± 0,9 s` |
-| RNN / GRU (`K1`, 1 lapis hidden 64) | `123450035` | `0,8602 ± 0,0240` | `0,9409 ± 0,0034` | `0,8382 ± 0,0417` | `0,8016 ± 0,0276` | `0,7376 ± 0,0439` | `0,5972 ± 0,0805` | `297,5 ± 10,6 s` |
+| RNN / GRU (`K1`, 1 lapis hidden 64) | `123450035` | `0,8602 ± 0,0240` | `0,9409 ± 0,0034` | `0,8382 ± 0,0417` | `0,8016 ± 0,0276` | `0,7376 ± 0,0439` | `0,5973 ± 0,0805` | `297,5 ± 10,6 s` |
 
 *Catatan: `test_acc` belum ada karena data uji belum dievaluasi (`--final` hanya di akhir).*
 
