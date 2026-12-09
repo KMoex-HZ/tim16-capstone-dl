@@ -19,7 +19,7 @@ data_hash MANIFEST: `253cd7a1402639fef1ec82033dfc8a58` · n_val label validasi: 
 | baseline_nondl | RF statistik + FFT (non-DL) | 3 | 0.8645 ± 0.0044 | 0.8009 ± 0.0023 | 0.9288 ± 0.0023 | — |
 | 123450019 | cnn | 3 | 0.7809 ± 0.0166 | 0.6406 ± 0.0203 | 0.8889 ± 0.0043 | — |
 | 123450035 | rnn | 3 | 0.7376 ± 0.0439 | 0.5973 ± 0.0805 | 0.8602 ± 0.0240 | — |
-| 123450071 | trf | 1 | 0.7277 (1 seed) | 0.6660 (1 seed) | — | metrics_seed*.json belum ada; hanya metrics.json |
+| 123450071 | trf | 3 | 0.7177 ± 0.0121 | 0.6176 ± 0.0770 | 0.8694 ± 0.0042 | — |
 | 123450079 | ae | 3 | 0.8163 ± 0.0089 | 0.6074 ± 0.0610 | 0.9062 ± 0.0091 | — |
 
 Disusun dari results/<jalur>/metrics_seed{1,2,3}.json, simpangan baku ddof=1. F1 per alat hanya untuk jalur yang menyimpan f1_alat_seed*.json. Baseline MLP dosen dijalankan satu seed oleh run_all.py.
