@@ -338,7 +338,7 @@ def main() -> None:
         return
 
     t0 = time.time()
-    pred_val, pred_test, _ = latih_dan_prediksi(a.seed, a.final, varian=a.varian)
+    pred_val, pred_test, yva_real = latih_dan_prediksi(a.seed, a.final, varian=a.varian)
     durasi = time.time() - t0
 
     # Hanya konfigurasi akhir yang menulis results/123450071/metrics.json agar artefak ablation tidak menimpa
@@ -373,7 +373,13 @@ def main() -> None:
 
     subprocess.run(perintah, check=True, cwd=AKAR)
 
-    metrics = json.loads((out / "metrics.json").read_text(encoding="utf-8"))
+    metrics_text = (out / "metrics.json").read_text(encoding="utf-8")
+    (out / f"metrics_seed{a.seed}.json").write_text(metrics_text, encoding="utf-8")
+    f1_alat = data.hitung_f1_alat(yva_real, np.asarray(pred_val))
+    (out / f"f1_alat_seed{a.seed}.json").write_text(
+        json.dumps(f1_alat, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    metrics = json.loads(metrics_text)
     print("metrics.json:", json.dumps(metrics))
 
 
